@@ -19,7 +19,7 @@ data class UserDto(
     val image: String,
     val phone: String,
     val username: String,
-    val birthDate: String,  // harus sesuai API
+    val birthDate: String,
     val company: Company
 
 )

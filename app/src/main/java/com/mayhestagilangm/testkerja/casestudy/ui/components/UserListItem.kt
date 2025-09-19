@@ -26,9 +26,9 @@ fun UserListItem(
 ) {
     val bgColor = if (isLandscape) {
         when {
-            user.age <= 30 -> Color(0xFFB8E986)   // hijau
-            user.age in 31..40 -> Color(0xFFFFF59D) // kuning
-            else -> Color(0xFFFFCC80)            // oren
+            user.age <= 30 -> Color(0xFFB8E986)
+            user.age in 31..40 -> Color(0xFFFFF59D)
+            else -> Color(0xFFFFCC80)
         }
     } else {
         Color.White

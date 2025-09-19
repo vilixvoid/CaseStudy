@@ -22,9 +22,9 @@ class UserRepositoryImpl(private val api: ApiService) : UserRepository {
                         image = dto.image,
                         phone = dto.phone,
                         username = dto.username,
-                        birthDate = dto.birthDate,                  // pastikan DTO punya field ini
+                        birthDate = dto.birthDate,
                         company = Company(
-                            name = dto.company.name,                // pastikan DTO.company ada
+                            name = dto.company.name,
                             title = dto.company.title
                         )
                     )
