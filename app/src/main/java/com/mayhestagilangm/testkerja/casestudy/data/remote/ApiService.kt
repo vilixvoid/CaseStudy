@@ -1,5 +1,6 @@
 package com.mayhestagilangm.testkerja.casestudy.data.remote
 
+import com.mayhestagilangm.testkerja.casestudy.domain.model.Company
 import retrofit2.http.GET
 
 data class UsersResponse(
@@ -17,7 +18,10 @@ data class UserDto(
     val email: String,
     val image: String,
     val phone: String,
-    val username: String
+    val username: String,
+    val birthDate: String,  // harus sesuai API
+    val company: Company
+
 )
 
 interface ApiService {

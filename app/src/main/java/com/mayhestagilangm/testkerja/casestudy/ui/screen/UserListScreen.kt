@@ -1,6 +1,7 @@
 package com.mayhestagilangm.testkerja.casestudy.ui.screen
 
 import android.content.res.Configuration
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -12,6 +13,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
@@ -31,6 +34,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import coil.compose.rememberAsyncImagePainter
 import com.mayhestagilangm.testkerja.casestudy.domain.model.User
 import com.mayhestagilangm.testkerja.casestudy.ui.viewmodel.SortMode
 import com.mayhestagilangm.testkerja.casestudy.ui.viewmodel.UserViewModel
@@ -63,7 +67,6 @@ fun UserListScreen(
                 .padding(padding)
                 .fillMaxSize()
         ) {
-
             OutlinedTextField(
                 value = state.query,
                 onValueChange = { viewModel.onSearch(it) },
@@ -75,10 +78,7 @@ fun UserListScreen(
 
             when (val uiState = state.uiState) {
                 is com.mayhestagilangm.testkerja.casestudy.ui.viewmodel.UiState.Loading -> {
-                    Box(
-                        modifier = Modifier.fillMaxSize(),
-                        contentAlignment = Alignment.Center
-                    ) {
+                    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                         CircularProgressIndicator()
                     }
                 }
@@ -90,20 +90,14 @@ fun UserListScreen(
                     ) {
                         Text("Error: ${uiState.message}")
                         Spacer(Modifier.height(8.dp))
-                        Button(onClick = { viewModel.fetchUsers() }) {
-                            Text("Retry")
-                        }
+                        Button(onClick = { viewModel.fetchUsers() }) { Text("Retry") }
                     }
                 }
                 is com.mayhestagilangm.testkerja.casestudy.ui.viewmodel.UiState.Success,
                 is com.mayhestagilangm.testkerja.casestudy.ui.viewmodel.UiState.Idle -> {
                     LazyColumn(modifier = Modifier.fillMaxSize()) {
                         items(users) { user ->
-                            UserListItem(
-                                user = user,
-                                isLandscape = isLandscape,
-                                onClick = { onUserClick(user.id) }
-                            )
+                            UserListItem(user = user, isLandscape = isLandscape, onClick = { onUserClick(user.id) })
                         }
                     }
                 }
@@ -120,9 +114,7 @@ fun UserListItem(user: User, isLandscape: Boolean, onClick: () -> Unit) {
             user.age in 31..40 -> androidx.compose.ui.graphics.Color(0xFFFFF59D)
             else -> androidx.compose.ui.graphics.Color(0xFFFFCC80)
         }
-    } else {
-        androidx.compose.ui.graphics.Color.White
-    }
+    } else androidx.compose.ui.graphics.Color.White
 
     Card(
         modifier = Modifier
@@ -136,11 +128,18 @@ fun UserListItem(user: User, isLandscape: Boolean, onClick: () -> Unit) {
             modifier = Modifier.padding(12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Column(modifier = Modifier.weight(1f)) {
+            Image(
+                painter = rememberAsyncImagePainter(user.image),
+                contentDescription = "${user.firstName} ${user.lastName}",
+                modifier = Modifier.size(60.dp)
+            )
+            Spacer(modifier = Modifier.width(12.dp))
+            Column {
                 Text("${user.firstName} ${user.lastName}", fontWeight = FontWeight.Bold)
                 Text("Age: ${user.age}")
-                Text(user.email)
+                Text("Company: ${user.company.title}")
             }
         }
     }
 }
+

@@ -1,6 +1,7 @@
 package com.mayhestagilangm.testkerja.casestudy.data.repository
 
 import com.mayhestagilangm.testkerja.casestudy.data.remote.ApiService
+import com.mayhestagilangm.testkerja.casestudy.domain.model.Company
 import com.mayhestagilangm.testkerja.casestudy.domain.model.User
 import com.mayhestagilangm.testkerja.casestudy.domain.repository.UserRepository
 import kotlinx.coroutines.Dispatchers
@@ -20,7 +21,12 @@ class UserRepositoryImpl(private val api: ApiService) : UserRepository {
                         email = dto.email,
                         image = dto.image,
                         phone = dto.phone,
-                        username = dto.username
+                        username = dto.username,
+                        birthDate = dto.birthDate,                  // pastikan DTO punya field ini
+                        company = Company(
+                            name = dto.company.name,                // pastikan DTO.company ada
+                            title = dto.company.title
+                        )
                     )
                 }
                 Result.success(users)

@@ -8,5 +8,12 @@ data class User(
     val email: String,
     val image: String,
     val phone: String,
-    val username: String
+    val username: String,
+    val birthDate: String,       // tambahkan // URL image
+    val company: Company
 )
+data class Company(
+    val name: String,
+    val title: String
+)
+

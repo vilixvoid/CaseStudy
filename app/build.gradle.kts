@@ -45,6 +45,7 @@ android {
 dependencies {
 
     implementation ("org.jetbrains.kotlin:kotlin-stdlib:1.9.0")
+    implementation("io.coil-kt:coil-compose:2.4.0")
 
     // Compose
 
